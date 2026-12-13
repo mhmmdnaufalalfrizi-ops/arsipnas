@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { min-height: 100%; }
+body { @apply bg-canvas font-sans text-ink antialiased; }
+
+/* ---------- Kertas A4 ---------- */
+.sheet {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 25mm 25mm 25mm 30mm;      /* atas, kanan, bawah, kiri */
+  background-color: #fff;
+  background-repeat: repeat-y;
+  background-size: 210mm 297mm;
+  box-shadow: 0 4px 24px rgba(23, 40, 61, 0.15);
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 12pt;
+  line-height: 1.5;
+  color: #000;
+  box-sizing: border-box;
+}
+.sheet p { margin: 0 0 8px; text-align: justify; white-space: pre-wrap; }
+.wm-print { display: none; }
+
+/* ---------- Cetak ---------- */
+@media print {
+  @page { size: A4 portrait; margin: 25mm 25mm 25mm 30mm; }
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .app-root, .app-main { display: block !important; height: auto !important; overflow: visible !important; }
+  .app-main { padding: 0 !important; }
+  .sheet {
+    width: auto !important; min-height: 0 !important; padding: 0 !important;
+    box-shadow: none !important; background-image: none !important; margin: 0 !important;
+  }
+  .wm-print {
+    display: flex; position: fixed; inset: 0; align-items: center; justify-content: center;
+    pointer-events: none; z-index: 0;
+  }
+  .wm-print span {
+    transform: rotate(-35deg); white-space: nowrap; font: 700 22pt Arial, sans-serif;
+    color: rgba(23, 40, 61, 0.09);
+  }
+  .doc-content { position: relative; z-index: 1; }
+  .avoid-break { break-inside: avoid; }
+}

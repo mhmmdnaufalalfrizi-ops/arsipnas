@@ -1,0 +1,18 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Lampiran & PDF: companies/{companyId}/{allPaths}
+    match /companies/{companyId}/{allPaths=**} {
+      function member() {
+        return request.auth != null &&
+          (request.auth.token.superAdmin == true ||
+           firestore.exists(/databases/(default)/documents/companies/$(companyId)/members/$(request.auth.uid)));
+      }
+      allow read: if member();
+      allow create: if member()
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('application/pdf|image/.*');
+      allow update, delete: if false;
+    }
+  }
+}
